@@ -7,3 +7,5 @@ dist
 .env
 .dev.vars
 *.log
+.launch.env
+.launch.state

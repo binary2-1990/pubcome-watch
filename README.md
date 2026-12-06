@@ -56,6 +56,9 @@ npm run dev                       # http://localhost:3000
 
 ## 本番公開（初回だけ）
 
+いちばん早い方法：`cp .launch.env.example .launch.env` で値を入れて `./scripts/launch.sh`。D1作成、Stripeの商品・価格・Webhook作成、設定の書き換え、デプロイ、秘密の値の登録まで1回で行います（再実行しても安全。Stripeのキーをテスト用から本番用に替えて再実行すると、本番側に作り直します）。手作業でやる場合は以下。
+
+
 1. Cloudflare にログイン：`npx wrangler login`
 2. D1 を作成：`npx wrangler d1 create <wrangler.jsonc の database_name>` → 表示された `database_id` を `wrangler.jsonc` に貼る
 3. シークレット登録（それぞれ聞かれた値を貼る）
