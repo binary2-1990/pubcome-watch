@@ -1,0 +1,30 @@
+// Cloudflare Workers の設定。`npm run deploy` でビルド→D1マイグレーション→デプロイ
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pubcome-watch",
+  "main": ".output/server/index.mjs",
+  "assets": { "directory": ".output/public", "binding": "ASSETS" },
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  // 3時間ごとにe-GovのRSSを取得、毎朝7時（JST＝22時UTC）にメール配信
+  "triggers": { "crons": ["0 */3 * * *", "0 22 * * *"] },
+  // 公開してよい設定値（秘密の値は `npx wrangler secret put` で登録する）
+  "vars": {
+    "NUXT_PUBLIC_SITE_URL": "https://pubcome-watch.example.workers.dev",
+    "NUXT_PUBLIC_SELLER_EMAIL": "",
+    "NUXT_PUBLIC_GA_ID": "G-KYCBMDQWPR",
+    "NUXT_STRIPE_PRICE_ID": "",
+    "NUXT_STRIPE_PRICE_ID_YEARLY": "",
+    "NUXT_MAIL_FROM": ""
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "pubcome-watch",
+      // `npx wrangler d1 create pubcome-watch` で表示されるIDに置き換える
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

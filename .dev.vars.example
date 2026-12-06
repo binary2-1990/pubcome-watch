@@ -1,0 +1,15 @@
+# ローカル開発用。.dev.vars にコピーして使う（本番は `npx wrangler secret put 名前` で登録）
+NUXT_SESSION_PASSWORD="32文字以上のランダム文字列（openssl rand -hex 32）"
+NUXT_ANTHROPIC_API_KEY=""
+NUXT_STRIPE_SECRET_KEY="sk_test_..."
+NUXT_STRIPE_WEBHOOK_SECRET="whsec_..."
+NUXT_STRIPE_PRICE_ID="price_..."
+NUXT_STRIPE_PRICE_ID_YEARLY="price_..."
+# 未設定ならメールは送らず、ログインリンクを画面とログに出す（開発用）
+NUXT_RESEND_API_KEY=""
+NUXT_MAIL_FROM="サービス名 <no-reply@example.com>"
+NUXT_CRON_SECRET="change-me"
+NUXT_PUBLIC_SITE_URL="http://localhost:3000"
+NUXT_PUBLIC_SELLER_EMAIL="support@example.com"
+# Google Analytics 4 の測定ID。全サービス共通の1つのプロパティにすると比較しやすい
+NUXT_PUBLIC_GA_ID=""
